@@ -1,0 +1,206 @@
+import React, { useState } from 'react';
+import { Sparkles, List } from 'lucide-react';
+
+const StaticMode = () => {
+  const archetypes = ['Warrior', 'Mage', 'Rogue', 'Healer', 'Bard'];
+  const elements = ['Fire', 'Water', 'Earth', 'Air', 'Lightning'];
+  const actions = ['Attack', 'Defend', 'Cast', 'Evade', 'Inspire'];
+  
+  const [selected, setSelected] = useState({
+    archetype: '',
+    element: '',
+    action: ''
+  });
+
+  const handleSelect = (category, value) => {
+    setSelected(prev => ({ ...prev, [category]: value }));
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="space-y-4">
+        <div>
+          <h3 className="text-lg font-semibold mb-2 text-blue-700">Archetype</h3>
+          <div className="flex flex-wrap gap-2">
+            {archetypes.map(arch => (
+              <button
+                key={arch}
+                onClick={() => handleSelect('archetype', arch)}
+                className={`px-4 py-2 rounded-lg transition-all ${
+                  selected.archetype === arch
+                    ? 'bg-blue-600 text-white shadow-lg'
+                    : 'bg-blue-100 text-blue-800 hover:bg-blue-200'
+                }`}
+              >
+                {arch}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h3 className="text-lg font-semibold mb-2 text-green-700">Element</h3>
+          <div className="flex flex-wrap gap-2">
+            {elements.map(elem => (
+              <button
+                key={elem}
+                onClick={() => handleSelect('element', elem)}
+                className={`px-4 py-2 rounded-lg transition-all ${
+                  selected.element === elem
+                    ? 'bg-green-600 text-white shadow-lg'
+                    : 'bg-green-100 text-green-800 hover:bg-green-200'
+                }`}
+              >
+                {elem}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h3 className="text-lg font-semibold mb-2 text-purple-700">Action</h3>
+          <div className="flex flex-wrap gap-2">
+            {actions.map(act => (
+              <button
+                key={act}
+                onClick={() => handleSelect('action', act)}
+                className={`px-4 py-2 rounded-lg transition-all ${
+                  selected.action === act
+                    ? 'bg-purple-600 text-white shadow-lg'
+                    : 'bg-purple-100 text-purple-800 hover:bg-purple-200'
+                }`}
+              >
+                {act}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {selected.archetype && selected.element && selected.action && (
+        <div className="mt-6 p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg border-2 border-blue-200">
+          <h3 className="font-bold text-xl mb-2">Your Combination:</h3>
+          <p className="text-lg">
+            <span className="text-blue-700 font-semibold">{selected.archetype}</span> of{' '}
+            <span className="text-green-700 font-semibold">{selected.element}</span> -{' '}
+            <span className="text-purple-700 font-semibold">{selected.action}</span>
+          </p>
+        </div>
+      )}
+    </div>
+  );
+};
+
+const DynamicMode = () => {
+  const [generated, setGenerated] = useState({
+    archetype: '',
+    element: '',
+    action: ''
+  });
+  const [loading, setLoading] = useState(false);
+
+  // Expanded pools for creative generation
+  const archetypeBases = ['Shadow', 'Void', 'Chaos', 'Dream', 'Echo', 'Rebel', 'Spectral', 'Umbral', 'Prismatic', 'Fractal'];
+  const archetypeSuffixes = ['Weaver', 'Jester', 'Sentinel', 'Devourer', 'Mender', 'Anchor', 'Auditor', 'Shield', 'Forge', 'Whisperer'];
+  const elementBases = ['Twilight', 'Neon', 'Abyss', 'Echo', 'Void', 'Prismatic', 'Forgotten', 'Spectral', 'Kinetic', 'Dimensional'];
+  const elementSuffixes = ['Shadow', 'Echo', 'Pulse', 'Nexus', 'Harmony', 'Cascade', 'Flame', 'Storm', 'Rift', 'Confluence'];
+  const actionBases = ['Reality', 'Phase', 'Fractal', 'Chaotic', 'Symbolic', 'Kinetic', 'Ripple', 'Spectral', 'Dimensional', 'Rebel'];
+  const actionSuffixes = ['Threading', 'Shift', 'Taunt', 'Flush', 'Defiance', 'Leap', 'Audit', 'Weave', 'Mend', 'Ignite'];
+
+  const generateRandom = () => {
+    setLoading(true);
+    
+    // Local generation logic: combine random parts for uniqueness
+    const randomArchetype = `${archetypeBases[Math.floor(Math.random() * archetypeBases.length)]} ${archetypeSuffixes[Math.floor(Math.random() * archetypeSuffixes.length)]}`;
+    const randomElement = `${elementBases[Math.floor(Math.random() * elementBases.length)]} ${elementSuffixes[Math.floor(Math.random() * elementSuffixes.length)]}`;
+    const randomAction = `${actionBases[Math.floor(Math.random() * actionBases.length)]} ${actionSuffixes[Math.floor(Math.random() * actionSuffixes.length)]}`;
+    
+    setGenerated({
+      archetype: randomArchetype,
+      element: randomElement,
+      action: randomAction
+    });
+    
+    setLoading(false);
+  };
+
+  return (
+    <div className="space-y-6">
+      <button
+        onClick={generateRandom}
+        disabled={loading}
+        className="w-full py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg font-semibold text-lg hover:from-purple-700 hover:to-pink-700 transition-all shadow-lg disabled:opacity-50"
+      >
+        {loading ? 'Generating...' : '✨ Generate Random Combination'}
+      </button>
+
+      {generated.archetype && (
+        <div className="space-y-4 animate-fadeIn">
+          <div className="p-6 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg shadow-lg text-white">
+            <h3 className="text-sm font-semibold mb-1 opacity-80">ARCHETYPE</h3>
+            <p className="text-2xl font-bold">{generated.archetype}</p>
+          </div>
+
+          <div className="p-6 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg shadow-lg text-white">
+            <h3 className="text-sm font-semibold mb-1 opacity-80">ELEMENT</h3>
+            <p className="text-2xl font-bold">{generated.element}</p>
+          </div>
+
+          <div className="p-6 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg shadow-lg text-white">
+            <h3 className="text-sm font-semibold mb-1 opacity-80">ACTION</h3>
+            <p className="text-2xl font-bold">{generated.action}</p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default function App() {
+  const [mode, setMode] = useState('static');
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-6">
+      <div className="max-w-2xl mx-auto">
+        <h1 className="text-4xl font-bold text-center mb-8 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+          Archetype • Element • Action
+        </h1>
+
+        <div className="flex gap-4 mb-8">
+          <button
+            onClick={() => setMode('static')}
+            className={`flex-1 py-3 rounded-lg font-semibold transition-all flex items-center justify-center gap-2 ${
+              mode === 'static'
+                ? 'bg-blue-600 text-white shadow-lg'
+                : 'bg-white text-gray-700 hover:bg-gray-50'
+            }`}
+          >
+            <List size={20} />
+            Static Mode
+          </button>
+          <button
+            onClick={() => setMode('dynamic')}
+            className={`flex-1 py-3 rounded-lg font-semibold transition-all flex items-center justify-center gap-2 ${
+              mode === 'dynamic'
+                ? 'bg-purple-600 text-white shadow-lg'
+                : 'bg-white text-gray-700 hover:bg-gray-50'
+            }`}
+          >
+            <Sparkles size={20} />
+            Dynamic Mode
+          </button>
+        </div>
+
+        <div className="bg-white rounded-xl shadow-xl p-6">
+          {mode === 'static' ? <StaticMode /> : <DynamicMode />}
+        </div>
+
+        <p className="text-center text-sm text-gray-600 mt-6">
+          {mode === 'static' 
+            ? '📋 Choose from a limited set of predefined options'
+            : '🎲 AI-generated infinite possibilities'}
+        </p>
+      </div>
+    </div>
+  );
+}
